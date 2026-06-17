@@ -37,7 +37,7 @@ def ask(messages_window, temperature=0.7, model=MODEL):
 
 print("Multi-turn Chat----------------------('exit' to quit)")
 while True:
-    temperature = float(input("Enter the required temperature"))
+    temperature = float(input("Enter the required temperature :"))
     user = input("You: ")
     if user.lower() == "exit":
         break
@@ -49,7 +49,7 @@ while True:
     memory_context.append({"role": "assistant", "content": assistant})
 
     if len(memory_context) > MAX_MEMORY_LIMIT * 2:
-        memory_context = memory_context[: MAX_MEMORY_LIMIT * 2]
+        memory_context = memory_context[-MAX_MEMORY_LIMIT * 2:]
     (prompt, output) = usage
     prompt_tokens += prompt
     out_tokens += output
